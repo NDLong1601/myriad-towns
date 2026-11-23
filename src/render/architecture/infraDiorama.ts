@@ -1204,4 +1204,203 @@ export const infraDiorama: Recipes = {
     ] as const)
       lanternPost(l, x, z, 0.15);
   },
+
+  // -----------------------------------------------------------------------------------------
+  // Granary chain (2x2): granary -> elevator_granary -> imperial_food_exchange
+  // -----------------------------------------------------------------------------------------
+  granary(l) {
+    square(l, 'granary', 0.04, 0.04, 0.96, 0.96, '#a99f8c', 12);
+    // Two-storey half-timbered and brick municipal granary with a central hoist tower, twin
+    // circular stone grain cribs, loading dock, sack stacks, carts and workers.
+    const gx = 0.42;
+    const gz = 0.36;
+    stoneBody(l, gx, gz, 0.62, 0.36, 0.03, 0.07, '#8f8778');
+    brickBody(l, gx, gz, 0.6, 0.34, 0.1, 0.16, brick);
+    halfTimber(l, gx, gz, 0.62, 0.36, 0.26, 0.16, '#eadfca');
+    windows4(l, gx, gz, 0.6, 0.34, 0.16, 0.034, { shutters: '#4a3a2a' });
+    windows4(l, gx, gz, 0.62, 0.36, 0.31, 0.032, { shutters: '#4a3a2a' });
+    door(l, gx, gz, 0.6, 0.34, '+z', 0, 0.03, 0.1, 0.13, timberDark, true);
+    door(l, gx, gz, 0.6, 0.34, '-z', 0, 0.03, 0.09, 0.12, timberDark, true);
+    shingleGable(l, gx, gz, 'x', 0.62, 0.36, 0.42, 0.18, '#8a432d', '#eadfca');
+    // Central hoist lucarne & cupola
+    halfTimber(l, gx, gz, 0.18, 0.22, 0.48, 0.14, '#eadfca');
+    windows4(l, gx, gz, 0.18, 0.22, 0.53, 0.026);
+    shingleGable(l, gx, gz, 'z', 0.18, 0.22, 0.62, 0.09, '#7a3b28', '#eadfca');
+    const [hx, hz] = faceAt(l, gx, gz, 0.18, 0.22, '+z', 0, 0.035);
+    wbox(l, hx, hz, 0.6, 0.008, 0.008, 0.07, iron);
+    l.beam([hx, 0.6, hz + 0.02 / l.spanZ], [hx, 0.24, hz + 0.02 / l.spanZ], 0.002, '#1c1f21');
+    // Twin round stone grain cribs with conical roofs on the east side
+    for (const cz of [0.28, 0.56] as const) {
+      wround(l, 0.84, cz, 0.095, 0.1, 0.03, 0.26, '#c8bfa8', 14);
+      wround(l, 0.84, cz, 0.102, 0.102, 0.16, 0.014, iron, 14);
+      l.shape(new THREE.ConeGeometry(0.115, 0.11, 14), '#7a4b32', 0.84, cz, 0.345);
+    }
+    // Covered timber loading dock along the south facade
+    wbox(l, gx, 0.61, 0.03, 0.58, 0.04, 0.12, '#7a5c3c');
+    for (let i = 0; i < 4; i++) {
+      const px = gx + (-0.22 + i * 0.147) / l.spanX;
+      wbox(l, px, 0.65, 0.07, 0.012, 0.12, 0.012, timberDark);
+    }
+    wbox(l, gx, 0.61, 0.19, 0.6, 0.016, 0.13, '#6b4a2c');
+    for (let i = 0; i < 4; i++) sacks(l, 0.2 + i * 0.14, 0.61, 5);
+    sacks(l, 0.72, 0.76, 8);
+    for (let i = 0; i < 3; i++) barrel(l, 0.14 + i * 0.04, 0.74);
+    horse(l, 0.32, 0.86, 0);
+    cart(l, 0.46, 0.86, 0, 'crates');
+    crowd(l, [
+      [0.24, 0.76],
+      [0.58, 0.78],
+      [0.82, 0.82],
+    ]);
+    for (const [x, z] of [
+      [0.06, 0.06],
+      [0.94, 0.06],
+      [0.06, 0.94],
+      [0.94, 0.94],
+    ] as const)
+      lanternPost(l, x, z, 0.16);
+  },
+
+  elevator_granary(l) {
+    square(l, 'elevator_granary', 0.04, 0.04, 0.96, 0.96, '#9c9689', 14);
+    // Tall mechanical grain elevator with four clustered silos, brick receiving hall, cupola
+    // headhouse, inclined conveyor bridge, railway grain siding and loading canopy.
+    railLine(l, 0.04, 0.86, 0.96, 0.86, 0.034, { steel: true });
+    wagon(l, 0.3, 0.86, 0, '#d8c8a0', 0.042, '#7a3b2e');
+    wagon(l, 0.56, 0.86, 0, '#d8c8a0', 0.042, '#6a4a2e');
+    // Four clustered cylindrical concrete-and-brick silos
+    for (const [sx, sz] of [
+      [0.3, 0.32],
+      [0.48, 0.32],
+      [0.3, 0.5],
+      [0.48, 0.5],
+    ] as const) {
+      wround(l, sx, sz, 0.088, 0.092, 0.03, 0.56, '#cfc7b4', 16);
+      for (const y of [0.18, 0.34, 0.5]) wround(l, sx, sz, 0.095, 0.095, y, 0.012, iron, 16);
+      l.shape(new THREE.ConeGeometry(0.098, 0.06, 16), slate, sx, sz, 0.62);
+    }
+    // Tall headhouse cupola spanning the silo cluster
+    brickBody(l, 0.39, 0.41, 0.34, 0.32, 0.58, 0.22, brick);
+    windows4(l, 0.39, 0.41, 0.34, 0.32, 0.66, 0.036);
+    tinGable(l, 0.39, 0.41, 'x', 0.36, 0.34, 0.8, 0.12, slate, brick);
+    ridgeLantern(l, 0.39, 0.41, 'x', 0.22, 0.92, slate);
+    // Adjacent brick weighing & receiving workhouse
+    brickBody(l, 0.76, 0.42, 0.28, 0.44, 0.03, 0.34, brick);
+    stoneBody(l, 0.76, 0.42, 0.3, 0.46, 0.03, 0.06, '#8e8678');
+    windows4(l, 0.76, 0.42, 0.28, 0.44, 0.14, 0.038);
+    windows4(l, 0.76, 0.42, 0.28, 0.44, 0.27, 0.034);
+    door(l, 0.76, 0.42, 0.28, 0.44, '+z', 0, 0.03, 0.09, 0.12, timberDark, true);
+    door(l, 0.76, 0.42, 0.28, 0.44, '-x', 0, 0.03, 0.09, 0.12, timberDark, true);
+    tinGable(l, 0.76, 0.42, 'z', 0.3, 0.46, 0.37, 0.14, slate, brick);
+    // Inclined bucket-elevator conveyor gantry from receiving house up to the headhouse
+    for (const dz of [-0.03, 0.03]) {
+      l.beam([0.74, 0.38, 0.41 + dz], [0.46, 0.72, 0.41 + dz], 0.014, iron);
+    }
+    l.beam([0.74, 0.4, 0.41], [0.46, 0.74, 0.41], 0.045, '#5b666e');
+    // Trackside loading spout and canopy
+    wbox(l, 0.39, 0.67, 0.24, 0.34, 0.018, 0.12, slate);
+    l.beam([0.39, 0.46, 0.56], [0.39, 0.18, 0.84], 0.018, iron);
+    for (let i = 0; i < 4; i++) sacks(l, 0.24 + i * 0.11, 0.68, 6);
+    pallet(l, 0.78, 0.74);
+    sacks(l, 0.78, 0.74, 9);
+    truck(l, 0.84, 0.86, Math.PI, '#35586c');
+    crowd(l, [
+      [0.16, 0.72],
+      [0.64, 0.72],
+      [0.9, 0.68],
+    ]);
+    for (const [x, z] of [
+      [0.06, 0.06],
+      [0.94, 0.06],
+      [0.06, 0.74],
+      [0.94, 0.74],
+    ] as const)
+      lanternPost(l, x, z, 0.18);
+  },
+
+  imperial_food_exchange(l) {
+    square(l, 'imperial_food_exchange', 0.04, 0.04, 0.96, 0.96, '#cfc7b4', 14);
+    // Grand Beaux-Arts Agricultural Bourse & Food Exchange with limestone colonnades, corner
+    // quoins, twin brass-banded reserve towers, arched trading floor windows and a tall ribbed
+    // copper dome crowned by a golden grain finial.
+    const cx = 0.5;
+    const cz = 0.42;
+    wbox(l, cx, cz, 0.03, 0.78, 0.05, 0.54, marble);
+    stoneBody(l, cx, cz, 0.72, 0.48, 0.08, 0.38, limestone);
+    quoins(l, cx, cz, 0.72, 0.48, 0.08, 0.38, marble);
+    wbox(l, cx, cz, 0.26, 0.74, 0.018, 0.5, marble);
+    wbox(l, cx, cz, 0.45, 0.75, 0.024, 0.51, marble);
+    windows4(l, cx, cz, 0.72, 0.48, 0.14, 0.042);
+    windows4(l, cx, cz, 0.72, 0.48, 0.31, 0.04);
+    for (let i = -2; i <= 2; i++) {
+      if (i !== 0) {
+        archWindow(l, cx, cz, 0.72, 0.48, '+z', i * 0.12, 0.13, 0.052, 0.1, marble);
+        archWindow(l, cx, cz, 0.72, 0.48, '-z', i * 0.12, 0.13, 0.052, 0.1, marble);
+      }
+    }
+    for (const s of [-1, 1]) {
+      archWindow(l, cx, cz, 0.72, 0.48, '+x', s * 0.11, 0.13, 0.052, 0.1, marble);
+      archWindow(l, cx, cz, 0.72, 0.48, '-x', s * 0.11, 0.13, 0.052, 0.1, marble);
+    }
+    door(l, cx, cz, 0.72, 0.48, '+z', 0, 0.08, 0.11, 0.16, timberDark, true);
+    door(l, cx, cz, 0.72, 0.48, '-z', 0, 0.08, 0.1, 0.15, timberDark, true);
+    // Classical south portico with 4 marble columns and triangular pediment
+    wbox(l, cx, 0.7, 0.03, 0.32, 0.05, 0.1, marble);
+    for (let i = 0; i < 4; i++) {
+      const px = cx + (-0.12 + i * 0.08) / l.spanX;
+      wround(l, px, 0.71, 0.014, 0.016, 0.08, 0.28, marble, 12);
+    }
+    shingleGable(l, cx, 0.68, 'x', 0.34, 0.12, 0.36, 0.09, copper, marble);
+    clockFace(l, cx, 0.68, 0.34, 0.12, '+z', 0.4, 0.028);
+    // Twin brass-banded marble reserve silos flanking the northern corners
+    for (const sx of [0.14, 0.86] as const) {
+      wround(l, sx, 0.22, 0.08, 0.084, 0.03, 0.56, marble, 16);
+      for (const y of [0.2, 0.36, 0.52]) wround(l, sx, 0.22, 0.087, 0.087, y, 0.014, brass, 16);
+      l.shape(
+        new THREE.SphereGeometry(0.082, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+        copper,
+        sx,
+        0.22,
+        0.59,
+      );
+    }
+    // Central octagonal drum, 4-sided clerestory, tall copper dome and golden spire
+    stoneBody(l, cx, cz, 0.34, 0.32, 0.47, 0.16, marble);
+    windows4(l, cx, cz, 0.34, 0.32, 0.52, 0.034);
+    wround(l, cx, cz, 0.15, 0.155, 0.63, 0.12, limestone, 16);
+    l.shape(
+      new THREE.SphereGeometry(0.155, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.35, 1),
+      copper,
+      cx,
+      cz,
+      0.75,
+    );
+    wround(l, cx, cz, 0.042, 0.046, 0.94, 0.1, marble, 12);
+    l.shape(new THREE.ConeGeometry(0.048, 0.09, 12), brass, cx, cz, 1.085);
+    // Side merchant arcades with striped awnings and produce crates
+    for (const [ax, col] of [
+      [0.2, '#b84332'],
+      [0.8, '#2f6f62'],
+    ] as const) {
+      wbox(l, ax, 0.78, 0.14, 0.18, 0.014, 0.1, col);
+      sacks(l, ax, 0.78, 6);
+      crate(l, ax + 0.05, 0.82, 0.034, '#8a6a48', 0.2);
+    }
+    truck(l, 0.24, 0.91, 0, '#2e4e62');
+    crowd(l, [
+      [0.42, 0.82],
+      [0.5, 0.86],
+      [0.58, 0.82],
+      [0.72, 0.88],
+    ]);
+    for (const [x, z] of [
+      [0.07, 0.07],
+      [0.93, 0.07],
+      [0.07, 0.93],
+      [0.93, 0.93],
+    ] as const)
+      lanternPost(l, x, z, 0.2);
+    flag(l, 0.36, 0.76, 0.34, brass);
+    flag(l, 0.64, 0.76, 0.34, '#c8392c');
+  },
 };

@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import {
+  barrel,
+  boardBody,
+  crate,
   door,
+  halfTimber,
   lanternPost,
   meadow,
   off,
@@ -17,18 +21,20 @@ import {
   window4,
   wround,
 } from './diorama';
-import { truck } from './dioramaProps';
+import { campfire, dog, dryingRack, logBody, smoke, truck } from './dioramaProps';
 import {
   clockFace,
   faceAt,
   faceBox,
   hallFacade,
   iron,
+  jibCrane,
+  logPile,
   pane,
   signboard,
   timberDark,
 } from './industryKit';
-import { brickBody, windows4, workers } from './miningDiorama';
+import { blockStack, brickBody, windows4, workers } from './miningDiorama';
 import { type Lot, type Recipes } from './lot';
 
 // Civic group: the library chain and the single civic sites,
@@ -702,5 +708,211 @@ export const civicDiorama: Recipes = {
       [0.94, 0.94],
     ] as const)
       shrub(l, x, z, 0.04, '#3f6a3a');
+  },
+
+  // -----------------------------------------------------------------------------------------
+  // Specialist rural & artisan workplaces: forester, fur_trapper, stone_cutter, scholar_camp, craft_studio
+  // -----------------------------------------------------------------------------------------
+  forester(l) {
+    square(l, 'forester', 0.06, 0.56, 0.46, 0.94, '#b5a88e', 22);
+    // Forester's timber cabin with stone plinth, brick chimney, 4-sided windows, raised sapling
+    // nursery beds, rain barrels, stacked timber stakes and a forester planting seedlings.
+    const hx = 0.28;
+    const hz = 0.3;
+    stoneBody(l, hx, hz, 0.32, 0.28, 0.03, 0.045, '#8c8476');
+    boardBody(l, hx, hz, 0.3, 0.26, 0.075, 0.16, '#8a6846');
+    windows4(l, hx, hz, 0.3, 0.26, 0.13, 0.032, { shutters: '#3f6440' });
+    door(l, hx, hz, 0.3, 0.26, '+z', 0, 0.075, 0.06, 0.11, timberDark);
+    shingleGable(l, hx, hz, 'z', 0.32, 0.28, 0.235, 0.11, '#584432', '#8a6846');
+    wbox(l, ...off(l, hx, hz, -0.1, -0.06), 0.235, 0.045, 0.12, 0.045, '#8f4d38');
+    smoke(l, ...off(l, hx, hz, -0.1, -0.06), 0.36, 3);
+    // Two raised timber seedling nursery beds on the east half
+    for (const nx of [0.64, 0.84] as const) {
+      wbox(l, nx, 0.52, 0.03, 0.12, 0.032, 0.48, '#6e5238');
+      wbox(l, nx, 0.52, 0.062, 0.1, 0.006, 0.46, '#4d3b2a');
+      for (const nz of [0.34, 0.46, 0.58, 0.7] as const) {
+        wround(l, nx, nz, 0.008, 0.012, 0.065, 0.05, '#5b4330', 6);
+        l.shape(new THREE.ConeGeometry(0.035, 0.09, 8), '#467a3a', nx, nz, 0.135);
+        l.shape(new THREE.ConeGeometry(0.026, 0.065, 8), '#589146', nx, nz, 0.18);
+      }
+    }
+    barrel(l, 0.46, 0.32);
+    logPile(l, 0.26, 0.78, 3, 0.16, 0, 0.012);
+    crate(l, 0.42, 0.72, 0.032, '#8a6a48', 0.15);
+    workers(l, [
+      [0.52, 0.58, '#3f6440', '#6a4e32'],
+      [0.28, 0.62, '#7a5838', '#2c2c2e'],
+    ]);
+    lanternPost(l, 0.46, 0.88, 0.14);
+  },
+
+  fur_trapper(l) {
+    reseed('fur_trapper');
+    meadow(l, '#c7d2ce', 14);
+    // Northern trapper's notched log cabin on a snowy clearing, stone hearth chimney, 4-sided warm
+    // windows, timber pelt-stretching racks, glowing campfire, firewood stack and sled dog.
+    const cx = 0.34;
+    const cz = 0.32;
+    stoneBody(l, cx, cz, 0.38, 0.3, 0.03, 0.045, '#7e7c76');
+    logBody(l, cx, cz, 0.36, 0.28, 0.075, 0.16, '#7a5638');
+    windows4(l, cx, cz, 0.36, 0.28, 0.125, 0.032, { shutters: '#4a3320' });
+    door(l, cx, cz, 0.36, 0.28, '+z', 0.04, 0.075, 0.06, 0.11, timberDark);
+    shingleGable(l, cx, cz, 'x', 0.4, 0.32, 0.235, 0.13, '#5c4a3c', '#7a5638');
+    // River-stone chimney on the west gable
+    stoneBody(l, ...off(l, cx, cz, -0.19, 0), 0.07, 0.09, 0.03, 0.34, '#7a766e');
+    smoke(l, ...off(l, cx, cz, -0.19, 0), 0.38, 4);
+    // Timber pelt-stretching frames in the southern yard
+    dryingRack(l, 0.64, 0.72, 0, true);
+    dryingRack(l, 0.78, 0.36, Math.PI / 2, true);
+    campfire(l, 0.3, 0.74);
+    logPile(l, 0.16, 0.6, 3, 0.14, Math.PI / 2, 0.012);
+    barrel(l, 0.56, 0.32);
+    crate(l, 0.56, 0.42, 0.032, '#8a6a48', 0.2);
+    dog(l, 0.42, 0.68, 0.4, '#8a6240');
+    workers(l, [[0.46, 0.76, '#6e4a30', '#3a2a1d']]);
+    lanternPost(l, 0.14, 0.86, 0.14);
+  },
+
+  stone_cutter(l) {
+    square(l, 'stone_cutter', 0.06, 0.06, 0.94, 0.94, '#b8b09e', 10);
+    // Dressed-stone and timber mason's workshop with 4-sided glowing windows, slate roof, jib
+    // crane lifting an ashlar block, banker carving tables, column drums and block stacks.
+    const wx = 0.34;
+    const wz = 0.32;
+    stoneBody(l, wx, wz, 0.42, 0.3, 0.03, 0.18, '#c6beac');
+    quoins(l, wx, wz, 0.42, 0.3, 0.03, 0.18, '#ded7c6');
+    windows4(l, wx, wz, 0.42, 0.3, 0.1, 0.034, { shutters: '#4d5a66' });
+    door(l, wx, wz, 0.42, 0.3, '+z', -0.06, 0.03, 0.07, 0.12, timberDark, true);
+    tinGable(l, wx, wz, 'x', 0.44, 0.32, 0.21, 0.11, slate, '#c6beac');
+    // Open timber carving lean-to canopy on the east wall
+    wbox(l, 0.63, 0.32, 0.18, 0.16, 0.012, 0.28, '#6e5034');
+    for (const sz of [0.2, 0.44] as const) {
+      wbox(l, 0.7, sz, 0.03, 0.014, 0.15, 0.014, timberDark);
+    }
+    // Jib crane and stacked dressed limestone blocks in the southern yard
+    jibCrane(l, 0.76, 0.66, 0.24, -Math.PI * 0.65, 0.2, '#5c4228', '#dfd7c6');
+    blockStack(l, 0.3, 0.74, 0.035, 3, 4, 2, '#d8d0be', 0.044);
+    blockStack(l, 0.56, 0.78, 0.035, 2, 3, 2, '#e6dfd0', 0.042);
+    // Carved column drums
+    for (let i = 0; i < 3; i++) {
+      wround(l, 0.82, 0.24 + i * 0.08, 0.024, 0.024, 0.035, 0.045, marble, 12);
+    }
+    workers(l, [
+      [0.62, 0.34, '#5a6670', '#d8d0be'],
+      [0.44, 0.68, '#7a5c3c', '#2c2c2e'],
+    ]);
+    lanternPost(l, 0.12, 0.88, 0.14);
+  },
+
+  scholar_camp(l) {
+    square(l, 'scholar_camp', 0.08, 0.08, 0.92, 0.92, '#bda988', 14);
+    // Archaeological & field research camp: timber field study cabin with 4-sided glowing windows,
+    // canvas ridge command tent, sunken stone excavation trench with ancient column drums,
+    // specimen crates and scholars comparing notes.
+    const hx = 0.3;
+    const hz = 0.28;
+    stoneBody(l, hx, hz, 0.34, 0.26, 0.03, 0.04, '#8e8270');
+    boardBody(l, hx, hz, 0.32, 0.24, 0.07, 0.15, '#9a7852');
+    windows4(l, hx, hz, 0.32, 0.24, 0.12, 0.032, { shutters: '#3a5468' });
+    door(l, hx, hz, 0.32, 0.24, '+z', 0, 0.07, 0.055, 0.1, timberDark);
+    shingleGable(l, hx, hz, 'x', 0.34, 0.26, 0.22, 0.1, '#584838', '#9a7852');
+    // Cream canvas survey ridge tent on the northeast corner
+    const tx = 0.74;
+    const tz = 0.28;
+    boardBody(l, tx, tz, 0.24, 0.22, 0.03, 0.08, '#dfd3b8');
+    shingleGable(l, tx, tz, 'z', 0.26, 0.24, 0.11, 0.11, '#ebe2ca', '#dfd3b8');
+    // Sunken excavation pit in the south yard with unearthed marble relics & columns
+    wbox(l, 0.56, 0.7, 0.03, 0.46, 0.022, 0.3, '#7c6248');
+    wbox(l, 0.56, 0.7, 0.044, 0.4, 0.01, 0.24, '#987c5c');
+    for (const [rx, rz] of [
+      [0.44, 0.66],
+      [0.58, 0.64],
+      [0.68, 0.73],
+    ] as const) {
+      wround(l, rx, rz, 0.024, 0.026, 0.048, 0.055, marble, 12);
+    }
+    wbox(l, 0.52, 0.75, 0.048, 0.1, 0.032, 0.06, limestone);
+    // Field drafting table & supply crates
+    wbox(l, 0.22, 0.68, 0.03, 0.12, 0.045, 0.08, '#7a5634');
+    wbox(l, 0.22, 0.68, 0.075, 0.1, 0.005, 0.065, '#f2efe6');
+    crate(l, 0.2, 0.82, 0.034, '#8a6a48', 0.1);
+    barrel(l, 0.28, 0.82);
+    workers(l, [
+      [0.24, 0.62, '#3a5a7a', '#d8c08a'],
+      [0.5, 0.56, '#6a4a3a', '#e8dcc0'],
+      [0.74, 0.54, '#5a3a5a', '#2c2c2e'],
+    ]);
+    lanternPost(l, 0.12, 0.52, 0.15);
+    lanternPost(l, 0.86, 0.86, 0.15);
+  },
+
+  craft_studio(l) {
+    square(l, 'craft_studio', 0.06, 0.06, 0.94, 0.94, '#bfb49e', 14);
+    // 2x2 Artisan Guild Craft Studio: two-storey half-timbered and brick studio hall with 4-sided
+    // glowing studio windows, skylight gable roof, covered veranda, brick beehive pottery/glass
+    // kiln with glowing firebox and chimney smoke, display tables, crates and artisans.
+    const hx = 0.38;
+    const hz = 0.34;
+    stoneBody(l, hx, hz, 0.58, 0.38, 0.03, 0.06, '#8f8778');
+    brickBody(l, hx, hz, 0.56, 0.36, 0.09, 0.15, '#a8523b');
+    halfTimber(l, hx, hz, 0.58, 0.38, 0.24, 0.15, '#eadfca');
+    windows4(l, hx, hz, 0.56, 0.36, 0.14, 0.038, { shutters: '#365852' });
+    windows4(l, hx, hz, 0.58, 0.38, 0.29, 0.034, { shutters: '#365852' });
+    door(l, hx, hz, 0.56, 0.36, '+z', -0.08, 0.03, 0.09, 0.13, timberDark, true);
+    door(l, hx, hz, 0.56, 0.36, '+x', 0, 0.03, 0.08, 0.12, timberDark, true);
+    shingleGable(l, hx, hz, 'x', 0.62, 0.42, 0.39, 0.18, terracotta, '#eadfca');
+    // Covered artisan porch along the south wall
+    wbox(l, hx, 0.59, 0.21, 0.54, 0.016, 0.12, '#7a5234');
+    for (let i = 0; i < 4; i++) {
+      const px = hx + (-0.21 + i * 0.14) / l.spanX;
+      wbox(l, px, 0.64, 0.03, 0.014, 0.18, 0.014, timberDark);
+    }
+    // Brick beehive kiln & tall chimney on the east court
+    const kx = 0.8;
+    const kz = 0.48;
+    wround(l, kx, kz, 0.11, 0.12, 0.03, 0.18, '#a24a35', 14);
+    wround(l, kx, kz, 0.122, 0.122, 0.12, 0.014, iron, 14);
+    l.shape(
+      new THREE.SphereGeometry(0.11, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+      '#8c3d2b',
+      kx,
+      kz,
+      0.21,
+    );
+    // Glowing kiln mouth
+    wbox(l, kx, kz + 0.115 / l.spanZ, 0.04, 0.05, 0.06, 0.014, '#f77825', 0, 0, 1);
+    wround(l, kx + 0.06 / l.spanX, kz - 0.1 / l.spanZ, 0.022, 0.03, 0.03, 0.46, '#8c3d2b', 10);
+    smoke(l, kx + 0.06 / l.spanX, kz - 0.1 / l.spanZ, 0.5, 4);
+    // Outdoor craft display tables with painted ceramics and crates
+    for (const tx of [0.28, 0.52] as const) {
+      wbox(l, tx, 0.76, 0.03, 0.16, 0.045, 0.08, '#7a5634');
+      for (let i = 0; i < 3; i++) {
+        wround(
+          l,
+          tx + (-0.05 + i * 0.05) / l.spanX,
+          0.76,
+          0.012,
+          0.015,
+          0.075,
+          0.028,
+          ['#3a788c', '#c85238', '#d8a838'][i]!,
+          8,
+        );
+      }
+    }
+    for (let i = 0; i < 3; i++) crate(l, 0.74 + i * 0.06, 0.78, 0.036, '#8a6a48', i * 0.25);
+    barrel(l, 0.14, 0.74);
+    workers(l, [
+      [0.28, 0.68, '#365852', '#d8c08a'],
+      [0.54, 0.7, '#a84a38', '#2c2c2e'],
+      [0.72, 0.58, '#5a4a3a', '#e8dcc0'],
+    ]);
+    for (const [lx, lz] of [
+      [0.08, 0.08],
+      [0.92, 0.08],
+      [0.08, 0.92],
+      [0.92, 0.92],
+    ] as const)
+      lanternPost(l, lx, lz, 0.16);
   },
 };

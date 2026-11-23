@@ -38,6 +38,9 @@ const tiledZoom = new Map<string, number>([
   ['royal_archive', 2],
   ['research_campus', 2.2],
   ['community_classroom', 1.6],
+  ['craft_studio', 1.6],
+  ['waterside_retreat', 1.8],
+  ['botanical_park', 2.4],
 ]);
 
 const models = new Map<string, Recipe>(

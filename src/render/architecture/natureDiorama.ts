@@ -10,14 +10,16 @@ import {
   reseed,
   shingleGable,
   shrub,
+  stoneBody,
   tone,
   wbox,
   window4,
   wround,
 } from './diorama';
-import { cropBed, dog, waterSheet } from './dioramaProps';
+import { boat, cropBed, dog, waterSheet } from './dioramaProps';
 import { bench, flowerBed } from './civicDiorama';
 import { signboard, timberDark } from './industryKit';
+import { windows4 } from './miningDiorama';
 import { type Lot, type Recipes } from './lot';
 
 // Nature group expansion: fifteen gardens, groves and wild places drawn at the shared civic
@@ -787,6 +789,422 @@ export const natureDiorama: Recipes = {
       [0.4, 0.76],
     ]);
     lanternPost(l, 0.5, 0.94, 0.12);
+  },
+
+  // -----------------------------------------------------------------------------------------
+  // Park chain (2x2): park -> promenade_park -> sculpture_park -> crystal_conservatory_park
+  // -----------------------------------------------------------------------------------------
+  park(l) {
+    lawn(l, 'park', grass, 26);
+    // Town square park with crossed gravel walks, a two-tier stone fountain, four flower parterres,
+    // a timber park-keeper's kiosk, benches, shade trees and strollers.
+    wbox(l, 0.5, 0.5, 0.03, 0.18, 0.005, 1.4, '#c4b89e');
+    wbox(l, 0.5, 0.5, 0.03, 1.4, 0.005, 0.18, '#c4b89e');
+    wround(l, 0.5, 0.5, 0.22, 0.22, 0.03, 0.006, '#c4b89e', 20);
+    // Central stone basin & two-tier fountain
+    wround(l, 0.5, 0.5, 0.13, 0.135, 0.035, 0.04, '#b8b0a0', 16);
+    wround(l, 0.5, 0.5, 0.11, 0.11, 0.068, 0.008, water, 16);
+    wround(l, 0.5, 0.5, 0.025, 0.03, 0.075, 0.09, '#d6cfc0', 12);
+    wround(l, 0.5, 0.5, 0.055, 0.045, 0.16, 0.018, '#e2dcd0', 12);
+    wround(l, 0.5, 0.5, 0.014, 0.018, 0.178, 0.06, '#d6cfc0', 10);
+    l.shape(new THREE.ConeGeometry(0.018, 0.045, 8), '#bfe4f2', 0.5, 0.5, 0.26);
+    // Timber park-keeper's refreshment & tool pavilion (4-sided glowing windows)
+    const kx = 0.22;
+    const kz = 0.22;
+    stoneBody(l, kx, kz, 0.22, 0.2, 0.03, 0.04, stone);
+    boardBody(l, kx, kz, 0.2, 0.18, 0.07, 0.13, '#7a5a3c');
+    windows4(l, kx, kz, 0.2, 0.18, 0.12, 0.032, { shutters: '#3f5e43' });
+    door(l, kx, kz, 0.2, 0.18, '+z', 0, 0.07, 0.05, 0.09, timberDark);
+    shingleGable(l, kx, kz, 'x', 0.22, 0.2, 0.2, 0.09, '#5e422b', '#7a5a3c');
+    // Flower beds in the three other quadrants
+    flowerBed(l, 0.78, 0.22, 0.22, 0.16);
+    flowerBed(l, 0.22, 0.78, 0.22, 0.16);
+    flowerBed(l, 0.78, 0.78, 0.22, 0.16);
+    for (const [bx, bz, ry] of [
+      [0.36, 0.5, 0],
+      [0.64, 0.5, Math.PI],
+      [0.5, 0.36, Math.PI / 2],
+      [0.5, 0.64, -Math.PI / 2],
+    ] as const)
+      bench(l, bx, bz, ry);
+    for (const [tx, tz, h] of [
+      [0.1, 0.58, 0.3],
+      [0.9, 0.12, 0.32],
+      [0.88, 0.58, 0.28],
+      [0.12, 0.9, 0.3],
+    ] as const)
+      broadleaf(l, tx, tz, h);
+    visitors(l, [
+      [0.44, 0.62],
+      [0.6, 0.44],
+      [0.26, 0.38],
+      [0.74, 0.68],
+    ]);
+    for (const [lx, lz] of [
+      [0.38, 0.38],
+      [0.62, 0.38],
+      [0.38, 0.62],
+      [0.62, 0.62],
+    ] as const)
+      lanternPost(l, lx, lz, 0.15);
+  },
+
+  promenade_park(l) {
+    lawn(l, 'promenade_park', grass, 20);
+    // Tree-lined promenade around an octagonal Victorian bandstand with a copper dome, glazed
+    // lantern drum, rose borders, benches and concert listeners.
+    wbox(l, 0.5, 0.5, 0.03, 1.18, 0.006, 1.18, '#c8bfa8');
+    wbox(l, 0.5, 0.5, 0.033, 0.92, 0.004, 0.92, grass);
+    wround(l, 0.5, 0.5, 0.36, 0.36, 0.036, 0.005, '#cfc7b4', 24);
+    wround(l, 0.5, 0.5, 0.26, 0.26, 0.039, 0.004, grass, 24);
+    wbox(l, 0.5, 0.5, 0.038, 0.16, 0.006, 1.38, '#cfc7b4');
+    wbox(l, 0.5, 0.5, 0.038, 1.38, 0.006, 0.16, '#cfc7b4');
+    // Central elevated bandstand pavilion with glowing 4-sided lantern drum
+    wround(l, 0.5, 0.5, 0.18, 0.18, 0.035, 0.06, '#d6cfc0', 8);
+    wround(l, 0.5, 0.5, 0.16, 0.16, 0.095, 0.015, '#9a734c', 8);
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+      const px = 0.5 + (Math.cos(a) * 0.14) / l.spanX;
+      const pz = 0.5 + (Math.sin(a) * 0.14) / l.spanZ;
+      wround(l, px, pz, 0.008, 0.01, 0.11, 0.17, '#34464a', 8);
+    }
+    // Glazed acoustic lantern box at center of bandstand (gives 4-sided lit windows)
+    stoneBody(l, 0.5, 0.5, 0.16, 0.16, 0.11, 0.16, '#e6dfd0');
+    windows4(l, 0.5, 0.5, 0.16, 0.16, 0.17, 0.042);
+    wround(l, 0.5, 0.5, 0.19, 0.19, 0.28, 0.024, '#34464a', 8);
+    l.shape(
+      new THREE.SphereGeometry(0.17, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.9, 1),
+      '#5b9884',
+      0.5,
+      0.5,
+      0.304,
+    );
+    wround(l, 0.5, 0.5, 0.035, 0.04, 0.45, 0.055, '#e6dfd0', 8);
+    l.shape(new THREE.ConeGeometry(0.042, 0.06, 8), '#d4ad42', 0.5, 0.5, 0.535);
+    // Corner rose beds and promenade benches
+    for (const [fx, fz] of [
+      [0.22, 0.22],
+      [0.78, 0.22],
+      [0.22, 0.78],
+      [0.78, 0.78],
+    ] as const)
+      flowerBed(l, fx, fz, 0.18, 0.14);
+    for (const [bx, bz, ry] of [
+      [0.3, 0.5, 0],
+      [0.7, 0.5, Math.PI],
+      [0.5, 0.3, Math.PI / 2],
+      [0.5, 0.7, -Math.PI / 2],
+    ] as const)
+      bench(l, bx, bz, ry);
+    for (const [tx, tz, h] of [
+      [0.08, 0.08, 0.38],
+      [0.92, 0.08, 0.36],
+      [0.08, 0.92, 0.36],
+      [0.92, 0.92, 0.38],
+      [0.08, 0.5, 0.34],
+      [0.92, 0.5, 0.34],
+    ] as const)
+      broadleaf(l, tx, tz, h);
+    visitors(l, [
+      [0.42, 0.68],
+      [0.56, 0.68],
+      [0.68, 0.44],
+      [0.32, 0.42],
+      [0.5, 0.82],
+    ]);
+    for (const [lx, lz] of [
+      [0.34, 0.34],
+      [0.66, 0.34],
+      [0.34, 0.66],
+      [0.66, 0.66],
+    ] as const)
+      lanternPost(l, lx, lz, 0.17);
+  },
+
+  sculpture_park(l) {
+    lawn(l, 'sculpture_park', '#6f9844', 18);
+    // Classical formal sculpture garden with stone parterres, clipped boxwood hedges, four marble
+    // statues on pedestals, a neoclassical curator's gallery pavilion and a towering triumphal
+    // obelisk monument at the centre.
+    wbox(l, 0.5, 0.5, 0.03, 1.05, 0.006, 1.05, '#d8d0be');
+    for (const [qx, qz] of [
+      [0.27, 0.27],
+      [0.73, 0.27],
+      [0.27, 0.73],
+      [0.73, 0.73],
+    ] as const) {
+      wbox(l, qx, qz, 0.036, 0.32, 0.006, 0.32, '#6c9642');
+      // Clipped boxwood perimeter hedge
+      wbox(l, qx, qz - 0.1 / l.spanZ, 0.04, 0.3, 0.035, 0.028, '#3f6e32');
+      wbox(l, qx, qz + 0.1 / l.spanZ, 0.04, 0.3, 0.035, 0.028, '#3f6e32');
+      // Marble statue pedestal & bronze/marble sculpture
+      stoneBody(l, qx, qz, 0.08, 0.08, 0.04, 0.09, '#ebe5d8');
+      wround(l, qx, qz, 0.022, 0.026, 0.13, 0.07, '#588274', 10);
+      l.shape(new THREE.SphereGeometry(0.02, 8, 6), '#588274', qx, qz, 0.215);
+    }
+    // Central circular marble plinth & towering triumphal obelisk with golden finial (max Y ~ 0.74)
+    wround(l, 0.5, 0.5, 0.15, 0.155, 0.035, 0.05, '#ebe5d8', 16);
+    stoneBody(l, 0.5, 0.5, 0.14, 0.14, 0.085, 0.14, '#dcd4c4');
+    wbox(l, 0.5, 0.5, 0.225, 0.16, 0.024, 0.16, '#ebe5d8');
+    wround(l, 0.5, 0.5, 0.036, 0.058, 0.249, 0.4, '#ebe5d8', 4);
+    l.shape(new THREE.ConeGeometry(0.052, 0.09, 4), '#d4ad42', 0.5, 0.5, 0.695);
+    // Neoclassical stone curator's gallery lodge on the north edge (4-sided glowing windows)
+    const gx = 0.5;
+    const gz = 0.14;
+    stoneBody(l, gx, gz, 0.34, 0.16, 0.035, 0.18, '#e6dfd0');
+    windows4(l, gx, gz, 0.34, 0.16, 0.1, 0.038);
+    door(l, gx, gz, 0.34, 0.16, '+z', 0, 0.035, 0.06, 0.11, timberDark, true);
+    shingleGable(l, gx, gz, 'x', 0.36, 0.18, 0.215, 0.08, '#4d5a66', '#e6dfd0');
+    flowerBed(l, 0.24, 0.5, 0.12, 0.22);
+    flowerBed(l, 0.76, 0.5, 0.12, 0.22);
+    for (const [bx, bz, ry] of [
+      [0.38, 0.5, 0],
+      [0.62, 0.5, Math.PI],
+      [0.5, 0.66, -Math.PI / 2],
+    ] as const)
+      bench(l, bx, bz, ry);
+    for (const [tx, tz] of [
+      [0.08, 0.08],
+      [0.92, 0.08],
+      [0.08, 0.92],
+      [0.92, 0.92],
+    ] as const)
+      conifer(l, tx, tz, 0.42);
+    visitors(l, [
+      [0.42, 0.58],
+      [0.58, 0.42],
+      [0.5, 0.78],
+      [0.24, 0.62],
+    ]);
+    for (const [lx, lz] of [
+      [0.36, 0.36],
+      [0.64, 0.36],
+      [0.36, 0.64],
+      [0.64, 0.64],
+    ] as const)
+      lanternPost(l, lx, lz, 0.18);
+  },
+
+  crystal_conservatory_park(l) {
+    lawn(l, 'crystal_conservatory_park', '#6c9844', 18);
+    // Grand Victorian Crystal Palm House with cruciform glass wings, white wrought-iron ribs,
+    // glowing 4-sided glass facades, a towering two-stage crystal dome with golden spire,
+    // exotic indoor palm trees, reflecting lily pools and formal parterres.
+    wbox(l, 0.5, 0.5, 0.03, 1.22, 0.006, 1.22, '#dfd8c8');
+    const cx = 0.5;
+    const cz = 0.46;
+    // Marble terrace plinth
+    stoneBody(l, cx, cz, 0.92, 0.68, 0.03, 0.055, '#efebe2');
+    // Cruciform glass nave and transept wings with white iron framing
+    stoneBody(l, cx, cz, 0.84, 0.38, 0.085, 0.24, '#bfe2e8');
+    stoneBody(l, cx, cz, 0.42, 0.62, 0.085, 0.26, '#bfe2e8');
+    windows4(l, cx, cz, 0.84, 0.38, 0.15, 0.052);
+    windows4(l, cx, cz, 0.42, 0.62, 0.16, 0.052);
+    door(l, cx, cz, 0.42, 0.62, '+z', 0, 0.085, 0.09, 0.15, '#e9e4d6', true);
+    door(l, cx, cz, 0.42, 0.62, '-z', 0, 0.085, 0.09, 0.15, '#e9e4d6', true);
+    // White iron mullion ribs and barrel-vaulted glass roofs
+    for (let i = -3; i <= 3; i++) {
+      wbox(l, cx + (i * 0.11) / l.spanX, cz, 0.085, 0.012, 0.25, 0.39, '#f4f1ea');
+    }
+    shingleGable(l, cx, cz, 'x', 0.86, 0.4, 0.325, 0.12, '#d4eef2', '#f4f1ea');
+    shingleGable(l, cx, cz, 'z', 0.44, 0.64, 0.345, 0.13, '#d4eef2', '#f4f1ea');
+    // Upper crystal clerestory drum (4-sided glowing windows)
+    stoneBody(l, cx, cz, 0.38, 0.38, 0.44, 0.18, '#cdeaf0');
+    windows4(l, cx, cz, 0.38, 0.38, 0.5, 0.048);
+    wround(l, cx, cz, 0.21, 0.21, 0.62, 0.03, '#f4f1ea', 16);
+    // Soaring ribbed crystal dome and golden lantern finial (max Y ~ 0.96)
+    l.shape(
+      new THREE.SphereGeometry(0.2, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.15, 1),
+      '#bce4ec',
+      cx,
+      cz,
+      0.65,
+    );
+    wround(l, cx, cz, 0.05, 0.055, 0.86, 0.06, '#f4f1ea', 12);
+    l.shape(new THREE.ConeGeometry(0.055, 0.08, 12), '#d9b14a', cx, cz, 0.96);
+    // Twin reflecting pools and parterres in the south forecourt
+    pond(l, 0.24, 0.82, 0.12, 0.07, 0);
+    pond(l, 0.76, 0.82, 0.12, 0.07, 0);
+    flowerBed(l, 0.22, 0.16, 0.2, 0.12);
+    flowerBed(l, 0.78, 0.16, 0.2, 0.12);
+    for (const [bx, bz, ry] of [
+      [0.38, 0.84, 0],
+      [0.62, 0.84, Math.PI],
+    ] as const)
+      bench(l, bx, bz, ry);
+    for (const [tx, tz] of [
+      [0.08, 0.08],
+      [0.92, 0.08],
+      [0.08, 0.92],
+      [0.92, 0.92],
+    ] as const)
+      broadleaf(l, tx, tz, 0.38, '#3f7e44');
+    visitors(l, [
+      [0.46, 0.82],
+      [0.54, 0.86],
+      [0.24, 0.68],
+      [0.76, 0.68],
+    ]);
+    for (const [lx, lz] of [
+      [0.12, 0.72],
+      [0.88, 0.72],
+      [0.12, 0.2],
+      [0.88, 0.2],
+    ] as const)
+      lanternPost(l, lx, lz, 0.19);
+  },
+
+  // -----------------------------------------------------------------------------------------
+  // Legacy civic groves, botanical park (4x4) and waterside retreat (3x3)
+  // -----------------------------------------------------------------------------------------
+  planted_grove(l) {
+    lawn(l, 'planted_grove', '#6d9448', 18);
+    // Managed woodland grove with mixed broadleaf and conifer trees, stepping-stone trail,
+    // rustic forester's shelter with 4-sided lantern windows, bench and bird-house post.
+    for (let i = 0; i < 6; i++) {
+      const t = i / 5;
+      wround(l, 0.16 + t * 0.68, 0.82 - t * 0.62, 0.032, 0.035, 0.03, 0.008, stone, 8);
+    }
+    const hx = 0.74;
+    const hz = 0.74;
+    boardBody(l, hx, hz, 0.18, 0.16, 0.03, 0.1, '#7a5638');
+    windows4(l, hx, hz, 0.18, 0.16, 0.075, 0.024, { shutters: '#3f5e43' });
+    door(l, hx, hz, 0.18, 0.16, '-x', 0, 0.03, 0.038, 0.07, timberDark);
+    shingleGable(l, hx, hz, 'x', 0.2, 0.18, 0.13, 0.06, '#543b24', '#7a5638');
+    broadleaf(l, 0.28, 0.3, 0.44, '#4b8638');
+    broadleaf(l, 0.68, 0.28, 0.38, '#5f9642');
+    conifer(l, 0.24, 0.66, 0.42);
+    broadleaf(l, 0.48, 0.52, 0.34, '#689e48');
+    bench(l, 0.46, 0.82, 0);
+    lanternPost(l, 0.18, 0.84, 0.14);
+    visitors(l, [[0.42, 0.7]]);
+  },
+
+  botanical_park(l) {
+    lawn(l, 'botanical_park', grass, 28);
+    // Grand 4x4 municipal botanical park with central glass palm pavilion, lotus pond and bridge,
+    // bamboo & conifer arboretum quadrants, rose parterres, benches and strollers.
+    wbox(l, 0.5, 0.5, 0.03, 0.22, 0.005, 1.5, '#cfc7b4');
+    wbox(l, 0.5, 0.5, 0.03, 1.5, 0.005, 0.22, '#cfc7b4');
+    wround(l, 0.5, 0.5, 0.45, 0.45, 0.032, 0.006, '#d8d0be', 24);
+    // Central glass conservatory pavilion (4-sided glowing windows)
+    stoneBody(l, 0.5, 0.5, 0.62, 0.48, 0.035, 0.06, '#ebe5d8');
+    stoneBody(l, 0.5, 0.5, 0.56, 0.42, 0.095, 0.24, '#bfe2e8');
+    windows4(l, 0.5, 0.5, 0.56, 0.42, 0.17, 0.055);
+    door(l, 0.5, 0.5, 0.56, 0.42, '+z', 0, 0.095, 0.09, 0.15, '#f4f1ea', true);
+    door(l, 0.5, 0.5, 0.56, 0.42, '-z', 0, 0.095, 0.09, 0.15, '#f4f1ea', true);
+    shingleGable(l, 0.5, 0.5, 'x', 0.58, 0.44, 0.335, 0.13, '#cdeaf0', '#f4f1ea');
+    l.shape(
+      new THREE.SphereGeometry(0.21, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.1, 1),
+      '#bce4ec',
+      0.5,
+      0.5,
+      0.41,
+    );
+    // SW quadrant: lily pond with red arched footbridge
+    pond(l, 0.24, 0.76, 0.26, 0.18, 0.15);
+    footbridge(l, 0.24, 0.76, 0.22, '#b84234');
+    // NW quadrant: formal rose & perennial parterres
+    for (const [fx, fz] of [
+      [0.2, 0.22],
+      [0.32, 0.22],
+      [0.2, 0.34],
+      [0.32, 0.34],
+    ] as const)
+      flowerBed(l, fx, fz, 0.13, 0.09);
+    // NE quadrant: bamboo grove and rockery
+    for (const [bx, bz] of [
+      [0.74, 0.18],
+      [0.84, 0.24],
+      [0.78, 0.32],
+    ] as const)
+      bamboo(l, bx, bz, 0.38, 8);
+    rocks(l, 0.7, 0.26, 6, 0.05);
+    // SE quadrant: arboretum of specimen conifers & broadleafs
+    for (const [tx, tz, h] of [
+      [0.74, 0.72, 0.52],
+      [0.86, 0.78, 0.46],
+      [0.76, 0.88, 0.44],
+      [0.12, 0.12, 0.48],
+      [0.88, 0.12, 0.48],
+      [0.12, 0.88, 0.46],
+    ] as const)
+      broadleaf(l, tx, tz, h);
+    conifer(l, 0.86, 0.66, 0.5);
+    conifer(l, 0.66, 0.84, 0.46);
+    for (const [bx, bz, ry] of [
+      [0.38, 0.5, 0],
+      [0.62, 0.5, Math.PI],
+      [0.5, 0.36, Math.PI / 2],
+      [0.5, 0.64, -Math.PI / 2],
+    ] as const)
+      bench(l, bx, bz, ry);
+    visitors(l, [
+      [0.44, 0.72],
+      [0.56, 0.76],
+      [0.28, 0.5],
+      [0.72, 0.5],
+      [0.5, 0.26],
+      [0.24, 0.76],
+    ]);
+    for (const [lx, lz] of [
+      [0.36, 0.36],
+      [0.64, 0.36],
+      [0.36, 0.64],
+      [0.64, 0.64],
+      [0.14, 0.5],
+      [0.86, 0.5],
+    ] as const)
+      lanternPost(l, lx, lz, 0.18);
+  },
+
+  waterside_retreat(l) {
+    lawn(l, 'waterside_retreat', '#6f9648', 32);
+    // Serene 3x3 lakeside cultural retreat with southern water sheet, timber piling deck,
+    // cedar-and-plaster tea pavilion with 4-sided warm windows, side veranda wing, moored
+    // wooden rowboat, stone garden lanterns and pines.
+    waterSheet(l, 0.5, 0.74, 2.1, 0.95, 0.022);
+    // Timber deck platform on pilings over the water edge
+    wbox(l, 0.5, 0.48, 0.055, 1.65, 0.032, 1.15, '#9a7852');
+    for (const px of [0.18, 0.39, 0.61, 0.82] as const) {
+      for (const pz of [0.28, 0.68] as const) {
+        wround(l, px, pz, 0.016, 0.018, 0.01, 0.075, '#5c4228', 8);
+      }
+    }
+    // Main two-storey cedar-and-plaster retreat hall (4-sided glowing windows)
+    const hx = 0.5;
+    const hz = 0.38;
+    stoneBody(l, hx, hz, 0.92, 0.46, 0.085, 0.06, '#a8a092');
+    boardBody(l, hx, hz, 0.88, 0.42, 0.145, 0.28, '#d8ccb4');
+    windows4(l, hx, hz, 0.88, 0.42, 0.21, 0.048, { shutters: '#5c4228' });
+    windows4(l, hx, hz, 0.88, 0.42, 0.33, 0.042, { shutters: '#5c4228' });
+    door(l, hx, hz, 0.88, 0.42, '+z', 0, 0.145, 0.11, 0.16, timberDark, true);
+    door(l, hx, hz, 0.88, 0.42, '-z', 0, 0.145, 0.1, 0.15, timberDark, true);
+    shingleGable(l, hx, hz, 'x', 0.96, 0.5, 0.425, 0.2, '#4f6458', '#d8ccb4');
+    // Waterfront tea pavilion wing projecting over the southern deck
+    boardBody(l, 0.5, 0.62, 0.52, 0.34, 0.085, 0.2, '#b89468');
+    windows4(l, 0.5, 0.62, 0.52, 0.34, 0.15, 0.042);
+    shingleGable(l, 0.5, 0.62, 'z', 0.58, 0.4, 0.285, 0.15, '#4f6458', '#b89468');
+    // Moored wooden boat & jetty steps
+    boat(l, 0.24, 0.82, 0.25, 0.22, '#8a5a36');
+    flowerBed(l, 0.2, 0.16, 0.26, 0.14);
+    flowerBed(l, 0.8, 0.16, 0.26, 0.14);
+    conifer(l, 0.12, 0.34, 0.48);
+    conifer(l, 0.88, 0.34, 0.46);
+    broadleaf(l, 0.14, 0.14, 0.42);
+    broadleaf(l, 0.86, 0.14, 0.44);
+    visitors(l, [
+      [0.34, 0.58],
+      [0.66, 0.58],
+      [0.5, 0.18],
+    ]);
+    for (const [lx, lz] of [
+      [0.22, 0.66],
+      [0.78, 0.66],
+      [0.36, 0.16],
+      [0.64, 0.16],
+    ] as const)
+      lanternPost(l, lx, lz, 0.17);
   },
 };
 

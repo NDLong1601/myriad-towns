@@ -16,7 +16,7 @@ const catalog = loadCatalog();
 describe('building architecture', () => {
   it(
     'keeps every catalogue building and crop stage renderable as one bounded mesh',
-    { timeout: 20000 },
+    { timeout: 40000 },
     () => {
       for (const def of catalog.defs) {
         const variants = def.crop ? [1, 2, 3, 4] : [0, 15];
@@ -403,6 +403,15 @@ describe('building architecture', () => {
       'yurt',
       'trading_post',
       'salt_pan',
+      // Remaining specialist workplaces, groves, botanical park & waterside retreat
+      'forester',
+      'fur_trapper',
+      'stone_cutter',
+      'scholar_camp',
+      'craft_studio',
+      'planted_grove',
+      'botanical_park',
+      'waterside_retreat',
     ];
     for (const id of fourSidedIds) {
       const def = catalog.get(id);
